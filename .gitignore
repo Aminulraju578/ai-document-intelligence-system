@@ -1,8 +1,26 @@
-﻿.env
+﻿# Environment files
+.env
+.env.*
+!.env.example
+
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
 venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node.js / Next.js
 node_modules/
 .next/
-uploads/
+
+# Runtime & logs
+backend/uploads/
+backend/tmp/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
