@@ -15,8 +15,8 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "postgresql+psycopg2://postgres:postgres@localhost:5432/docintel"
     REDIS_URL: str = "redis://localhost:6379/0"
     GEMINI_API_KEY: str = ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
-    GEMINI_EMBEDDING_MODEL: str = "text-embedding-004"
+    GEMINI_MODEL: str = "gemini-3.5-flash-lite"
+    GEMINI_EMBEDDING_MODEL: str = "gemini-embedding-001"
     API_SECRET_KEY: str = ""
     ALLOWED_ORIGINS: str = "http://localhost:3000"
     MAX_UPLOAD_MB: int = 50

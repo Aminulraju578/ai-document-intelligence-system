@@ -6,7 +6,7 @@ from typing import Any
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from app.core.config import settings
 
@@ -49,17 +49,46 @@ class ExtractedInvoiceSchema(BaseModel):
     confidence_notes: dict[str, str] = Field(default_factory=dict)
 
 
+class _GeminiConfidenceNote(BaseModel):
+    field: str
+    reason: str
+
+
+class _GeminiInvoicePayload(BaseModel):
+    invoice_number: str | None = None
+    invoice_date: str | None = None
+    supplier_name: str | None = None
+    customer_name: str | None = None
+    subtotal: float | None = None
+    tax: float | None = None
+    total: float | None = None
+    currency: str | None = None
+    line_items: list[LineItemSchema] = Field(default_factory=list)
+    confidence_notes: list[_GeminiConfidenceNote] = Field(default_factory=list)
+
+    @field_validator("confidence_notes", mode="before")
+    @classmethod
+    def _coerce_confidence_notes(cls, value: Any) -> Any:
+        if isinstance(value, dict):
+            return [
+                {"field": str(k), "reason": str(v)}
+                for k, v in value.items()
+            ]
+        return value
+
+
 _client_instance: genai.Client | None = None
 
 
 def get_genai_client() -> genai.Client:
     global _client_instance
     if _client_instance is None:
-        if not settings.GEMINI_API_KEY:
+        key = (settings.GEMINI_API_KEY or "").strip()
+        if not key or key.startswith("your_"):
             raise ExtractionServiceError(
                 "GEMINI_API_KEY is not configured.", retryable=False
             )
-        _client_instance = genai.Client(api_key=settings.GEMINI_API_KEY)
+        _client_instance = genai.Client(api_key=key)
     return _client_instance
 
 
@@ -153,7 +182,7 @@ def _extract_chunk(client: genai.Client, chunk_text: str) -> ExtractedInvoiceSch
     config = types.GenerateContentConfig(
         system_instruction=EXTRACTION_SYSTEM_PROMPT,
         response_mime_type="application/json",
-        response_schema=ExtractedInvoiceSchema,
+        response_schema=_GeminiInvoicePayload,
         temperature=0.0,
     )
     contents = f"<document_content>\n{chunk_text}\n</document_content>"
@@ -183,11 +212,28 @@ def _extract_chunk(client: genai.Client, chunk_text: str) -> ExtractedInvoiceSch
         )
 
     try:
-        return ExtractedInvoiceSchema.model_validate_json(response_text)
+        parsed = _GeminiInvoicePayload.model_validate_json(response_text)
     except ValidationError as exc:
         raise ExtractionServiceError(
             f"Failed to parse Gemini structured JSON output: {exc}", retryable=False
         ) from exc
+
+    return ExtractedInvoiceSchema(
+        invoice_number=parsed.invoice_number,
+        invoice_date=parsed.invoice_date,
+        supplier_name=parsed.supplier_name,
+        customer_name=parsed.customer_name,
+        subtotal=parsed.subtotal,
+        tax=parsed.tax,
+        total=parsed.total,
+        currency=parsed.currency,
+        line_items=parsed.line_items,
+        confidence_notes={
+            note.field.strip(): note.reason.strip()
+            for note in parsed.confidence_notes
+            if note.field and note.field.strip()
+        },
+    )
 
 
 def _clean_str(value: str | None) -> str | None:
@@ -280,6 +326,7 @@ def generate_embedding(invoice: ExtractedInvoiceSchema, raw_text: str) -> list[f
         response = client.models.embed_content(
             model=settings.GEMINI_EMBEDDING_MODEL,
             contents=payload,
+            config=types.EmbedContentConfig(output_dimensionality=768),
         )
     except genai_errors.APIError as exc:
         retryable = _is_retryable_api_error(exc)

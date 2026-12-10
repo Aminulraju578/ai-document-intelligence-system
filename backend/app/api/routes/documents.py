@@ -6,6 +6,7 @@ from typing import Any, Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile, status
+from google.genai import types
 from sqlalchemy import case, func, or_
 from sqlalchemy.orm import Session, joinedload, selectinload
 
@@ -311,6 +312,7 @@ def search_documents(
             case((Document.original_filename.ilike(pattern), 0.5), else_=0.0)
             + case((ExtractedInvoice.invoice_number.ilike(pattern), 0.8), else_=0.0)
             + case((ExtractedInvoice.supplier_name.ilike(pattern), 0.6), else_=0.0)
+            + case((ExtractedInvoice.customer_name.ilike(pattern), 0.4), else_=0.0)
         )
         combined_kw = (fts_rank + ilike_boost).label("kw_score")
 
@@ -325,6 +327,7 @@ def search_documents(
                     Document.original_filename.ilike(pattern),
                     ExtractedInvoice.invoice_number.ilike(pattern),
                     ExtractedInvoice.supplier_name.ilike(pattern),
+                    ExtractedInvoice.customer_name.ilike(pattern),
                 ),
             )
             .order_by(combined_kw.desc(), Document.created_at.desc())
@@ -342,6 +345,7 @@ def search_documents(
             embed_resp = client.models.embed_content(
                 model=settings.GEMINI_EMBEDDING_MODEL,
                 contents=query_text,
+                config=types.EmbedContentConfig(output_dimensionality=768),
             )
             if embed_resp.embeddings and embed_resp.embeddings[0].values:
                 query_vec = list(embed_resp.embeddings[0].values)

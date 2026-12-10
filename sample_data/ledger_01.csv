@@ -1,0 +1,2 @@
+invoice_number,invoice_date,supplier_name,customer_name,description,quantity,unit_price,line_total,subtotal,tax,total,currency
+INV-2026-8001,2026-02-18,Crescent Telecom,Meridian Retail Group,Fiber Uplink,1,150.0,150.0,150.0,15.0,165.0,USD

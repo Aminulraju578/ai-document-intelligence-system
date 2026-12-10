@@ -308,14 +308,25 @@ def process_document_task(self, document_id_str: str) -> dict[str, Any]:
         db.rollback()
         logger.exception("Transient/unexpected error processing document %s", document_id_str)
         doc = db.query(Document).filter(Document.id == doc_id).first()
+        is_permanent = isinstance(exc, ExtractionServiceError) and not exc.retryable
         if doc is not None:
             _log_history(
                 db,
                 doc.id,
-                "worker",
+                "extraction" if is_permanent else "worker",
                 "failed",
                 message=str(exc)[:500],
             )
+            if is_permanent:
+                doc.status = "failed"
+                doc.needs_review = True
+                doc.error_message = f"[EXTRACTION_ERROR] {str(exc)[:300]}"
+                db.commit()
+                return {
+                    "status": "failed",
+                    "document_id": document_id_str,
+                    "error": doc.error_message,
+                }
             if self.request.retries >= self.max_retries:
                 doc.status = "failed"
                 doc.needs_review = True

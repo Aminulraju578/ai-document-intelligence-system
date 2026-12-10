@@ -19,7 +19,9 @@ node_modules/
 # Runtime & logs
 backend/uploads/
 backend/tmp/
+eval/dataset/
 *.log
+*.zip
 
 # OS
 .DS_Store

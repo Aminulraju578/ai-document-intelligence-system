@@ -188,7 +188,7 @@ def process_pdf_file(file_path: Path) -> IngestionResult:
         doc = pymupdf.open(file_path)
     except (pymupdf.FileDataError, RuntimeError, ValueError, OSError) as exc:
         raise DocumentProcessingError(
-            "CORRUPTED_FILE", f"Invalid or corrupted PDF file: {exc}"
+            "CORRUPTED_FILE", "Invalid or corrupted PDF file."
         ) from exc
 
     try:
@@ -244,7 +244,7 @@ def process_pdf_file(file_path: Path) -> IngestionResult:
         raise
     except (pymupdf.FileDataError, RuntimeError, ValueError, OSError) as exc:
         raise DocumentProcessingError(
-            "CORRUPTED_FILE", f"Failed while reading PDF content: {exc}"
+            "CORRUPTED_FILE", "Failed while reading corrupted PDF content."
         ) from exc
 
     if not any(p.text.strip() for p in pages):

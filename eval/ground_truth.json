@@ -1,0 +1,247 @@
+[
+  {
+    "filename": "inv_pdf_01.pdf",
+    "file_type": "pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-5001",
+      "invoice_date": "2026-01-12",
+      "supplier_name": "Northstar Cloud Services",
+      "subtotal": 1000.0,
+      "tax": 100.0,
+      "total": 1100.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "inv_pdf_02.pdf",
+    "file_type": "pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-5002",
+      "invoice_date": "2026-01-18",
+      "supplier_name": "EuroFreight Logistics GmbH",
+      "subtotal": 850.0,
+      "tax": 161.5,
+      "total": 1011.5,
+      "currency": "EUR"
+    }
+  },
+  {
+    "filename": "inv_pdf_03.pdf",
+    "file_type": "pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-5003",
+      "invoice_date": "2026-01-25",
+      "supplier_name": "Thames Legal Advisory LLP",
+      "subtotal": 1200.0,
+      "tax": 240.0,
+      "total": 1440.0,
+      "currency": "GBP"
+    }
+  },
+  {
+    "filename": "inv_pdf_04.pdf",
+    "file_type": "pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [
+      "TOTAL_MATH_MISMATCH"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-5004",
+      "invoice_date": "2026-02-02",
+      "supplier_name": "Apex Hardware Supply",
+      "subtotal": 400.0,
+      "tax": 40.0,
+      "total": 455.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "inv_pdf_05.pdf",
+    "file_type": "pdf",
+    "category": "digital_pdf",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-5005",
+      "invoice_date": "2026-02-05",
+      "supplier_name": "Summit Energy Partners",
+      "subtotal": 1150.0,
+      "tax": 100.0,
+      "total": 1250.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "inv_scan_01.png",
+    "file_type": "png",
+    "category": "scanned_png",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-6001",
+      "invoice_date": "2026-02-07",
+      "supplier_name": "Metro Office Print",
+      "subtotal": 250.0,
+      "tax": 25.0,
+      "total": 275.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "inv_scan_02.png",
+    "file_type": "png",
+    "category": "scanned_png",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-6002",
+      "invoice_date": "2026-02-10",
+      "supplier_name": "BlueWave Packaging",
+      "subtotal": 600.0,
+      "tax": 48.0,
+      "total": 648.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "inv_scan_03.png",
+    "file_type": "png",
+    "category": "scanned_png",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-6003",
+      "invoice_date": "2026-02-12",
+      "supplier_name": "Harbor Security Co",
+      "subtotal": 320.0,
+      "tax": 32.0,
+      "total": 352.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "inv_scan_04.png",
+    "file_type": "png",
+    "category": "scanned_png",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-6004",
+      "invoice_date": "2026-02-14",
+      "supplier_name": "Delta Courier Services",
+      "subtotal": 800.0,
+      "tax": 80.0,
+      "total": 880.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "ledger_01.xlsx",
+    "file_type": "xlsx",
+    "category": "spreadsheet",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-7001",
+      "invoice_date": "2026-02-16",
+      "supplier_name": "Vertex Cloud Ops",
+      "subtotal": 500.0,
+      "tax": 50.0,
+      "total": 550.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "ledger_02.xlsx",
+    "file_type": "xlsx",
+    "category": "spreadsheet",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [
+      "CROSS_VERIFICATION_MISMATCH"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-5005",
+      "invoice_date": "2026-02-05",
+      "supplier_name": "Summit Energy Partners",
+      "subtotal": 1200.0,
+      "tax": 100.0,
+      "total": 1300.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "ledger_01.csv",
+    "file_type": "csv",
+    "category": "spreadsheet",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [],
+    "fields": {
+      "invoice_number": "INV-2026-8001",
+      "invoice_date": "2026-02-18",
+      "supplier_name": "Crescent Telecom",
+      "subtotal": 150.0,
+      "tax": 15.0,
+      "total": 165.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "ledger_02.csv",
+    "file_type": "csv",
+    "category": "spreadsheet",
+    "expect_failure": false,
+    "expected_error_code": null,
+    "expected_validation_codes": [
+      "CROSS_VERIFICATION_MISMATCH"
+    ],
+    "fields": {
+      "invoice_number": "INV-2026-6004",
+      "invoice_date": "2026-02-14",
+      "supplier_name": "Delta Courier Services",
+      "subtotal": 830.0,
+      "tax": 80.0,
+      "total": 910.0,
+      "currency": "USD"
+    }
+  },
+  {
+    "filename": "corrupted_invoice.pdf",
+    "file_type": "pdf",
+    "category": "corrupted",
+    "expect_failure": true,
+    "expected_error_code": "CORRUPTED_FILE",
+    "expected_validation_codes": [],
+    "fields": null
+  },
+  {
+    "filename": "corrupted_scan.png",
+    "file_type": "png",
+    "category": "corrupted",
+    "expect_failure": true,
+    "expected_error_code": "CORRUPTED_FILE",
+    "expected_validation_codes": [],
+    "fields": null
+  }
+]
